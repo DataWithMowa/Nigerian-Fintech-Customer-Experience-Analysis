@@ -1,120 +1,69 @@
-# \# How to rebuild this project
+# Nigerian Fintech Customer Experience Analysis
 
-# 
+A data analytics and machine learning pipeline built with **Google Colab** and **BigQuery** to analyze customer reviews, classify complaints, and predict customer sentiment across Nigerian fintech apps.
 
-# Your BigQuery tables in the free sandbox are deleted after about 60 days.
+> **Note on BigQuery Sandbox:** Tables in the free BigQuery sandbox expire after **60 days**. Because all core transformations and models are saved as SQL scripts in this repository, you can rebuild the entire project from scratch at any time using the guide below.
 
-# If that happens, these steps make everything again. The SQL files in this
+---
 
-# folder are the real project, so nothing is lost.
+## Repository Structure
 
-# 
+* **`colab/`** — Python scripts for collecting app review data.
+* **`sql/`** — Numbered BigQuery SQL scripts (`01` through `11`) for data cleaning, rule-based complaint classification, validation, and ML modeling.
+* **`data/`** — Supporting reference files (raw review datasets are excluded for privacy).
+* **`HOW_TO_REBUILD.md`** — Detailed step-by-step reconstruction notes.
 
-# \## Before you start
+---
 
-# 
+## Prerequisites
 
-# You need:
+Before running this project, make sure you have:
+* A **Google Account**
+* Access to **Google BigQuery** (the free sandbox tier works)
+* Access to **Google Colab**
+* **Your original `raw_reviews.csv` file** *(recommended if you want to reproduce the exact metrics; generating a fresh dataset will produce slightly different numbers)*
 
-# \- A Google account
+---
 
-# \- BigQuery (the free sandbox is fine)
+## How to Rebuild the Project
 
-# \- Google Colab
+### Step 1: Collect the Reviews (Skip if using existing CSV)
+1. Open **Google Colab**.
+2. Copy the code from `colab/01_collect_reviews.py` into a notebook cell and run it.
+3. Download the generated `raw_reviews.csv` file to your computer.
 
-# \- The original `raw\_reviews.csv` file. Use the same file as before, so the
+> **Privacy Warning:** Keep `raw_reviews.csv` private. Developer replies can contain personal usernames—**never upload this file to GitHub**.
 
-# &#x20; numbers match. A new collection gives slightly different numbers.
+### Step 2: Load Data into BigQuery
+1. Open **Google BigQuery** and create a new dataset named `fintech_reviews`.
+2. Click the three dots (`⋮`) next to `fintech_reviews` and select **Create table**.
+3. Upload `raw_reviews.csv` and name the destination table `raw_reviews`.
+4. Under **Schema**, check **Auto detect**.
+5. Expand **Advanced options** and check **Quoted newlines** *(this prevents multi-line customer reviews from breaking rows)*.
+6. Click **Create table**.
 
-# 
+### Step 3: Execute the SQL Pipeline in Order
+1. Open `sql/01_data_checks.sql`, copy the entire script, and paste it into a new BigQuery query tab.
+2. Click **Run** and wait for execution to finish.
+3. Repeat this process sequentially for files **`02` through `11`**.
 
-# \## Step 1: Get the reviews
+**Helpful Tips:**
+* **Read the headers:** Every SQL file includes a brief comment at the top explaining its purpose.
+* **Multi-query files:** If a script contains multiple statements, highlight one query at a time and click **Run** before moving to the next.
+* **Tables vs. Previews:** Queries starting with `CREATE` build persistent tables or models; `SELECT` queries simply display inspection results.
 
-# 
+---
 
-# 1\. Open Google Colab.
+## Script Notes & Exceptions
 
-# 2\. Copy the code from `colab/01\_collect\_reviews.py` into it and run it.
+* **Optional Validation Scripts (`06` and `08`):** These scripts evaluate the accuracy of the complaint classification rules against a `hand_labels` table (created by manually labeling 200 reviews). If you do not have this table, **skip files `06` and `08`**—the rest of the pipeline will still run smoothly.
+* **Machine Learning Model (`10`):** File `10` automatically trains and builds the prediction model inside BigQuery with no additional setup required.
 
-# 3\. It makes a file called `raw\_reviews.csv`. Download it.
+---
 
-# 
+## Data Privacy Policy
 
-# Keep this file private. The developer replies inside it can have user names,
-
-# so never put it on GitHub.
-
-# 
-
-# \## Step 2: Put the reviews in BigQuery
-
-# 
-
-# 1\. Open BigQuery and make a new dataset called `fintech\_reviews`.
-
-# 2\. Click the three dots next to the dataset, then "Create table".
-
-# 3\. Upload `raw\_reviews.csv`. Name the table `raw\_reviews`.
-
-# 4\. Tick "Auto detect" for the columns.
-
-# 5\. Open "Advanced options" and tick "Quoted newlines". Some reviews have
-
-# &#x20;  line breaks, and this stops them from breaking the table.
-
-# 
-
-# \## Step 3: Run the SQL files in order
-
-# 
-
-# 1\. Open the file `sql/01\_data\_checks.sql`, copy everything, and paste it
-
-# &#x20;  into a new BigQuery query tab.
-
-# 2\. Click Run. Wait until it finishes.
-
-# 3\. Do the same with 02, then 03, and so on up to 11.
-
-# 
-
-# Tips:
-
-# \- Each file has a short note at the top saying what it does.
-
-# \- If a file has many queries, select one query and click Run. Then do the next.
-
-# \- The queries that start with CREATE make the tables and models. The others
-
-# &#x20; just show results.
-
-# 
-
-# \## Files you can skip
-
-# 
-
-# Files 06 and 08 check how accurate the complaint rules are. They need a table
-
-# called `hand\_labels`, which comes from labelling 200 reviews by hand. If you
-
-# do not have it, skip 06 and 08. Everything else still works.
-
-# 
-
-# \## The model
-
-# 
-
-# File 10 builds the prediction model. You do not need any extra step.
-
-# 
-
-# \## Privacy
-
-# 
-
-# Do not publish raw reviews, developer replies, or the results of queries that
-
-# print review text. The files say which queries do this.
-
+To protect user privacy, **do not publish**:
+* Raw customer reviews (`raw_reviews.csv`)
+* Developer replies
+* Outputs from queries that print raw review text *(these queries are clearly labeled inside the SQL files)*
