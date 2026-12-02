@@ -6,7 +6,9 @@
 
 **What do Nigerian users complain about most in money apps, and how do the apps compare?**
 
-An end-to-end SQL project on **77,099 Google Play reviews** of five Nigerian money apps (Opay, Palmpay, Moniepoint, Kuda, FairMoney), covering 1 Nov 2025 to 31 Oct 2026. Built in **BigQuery SQL** (including **BigQuery ML**), with a **Looker Studio** dashboard.
+I wanted to find out, so I collected 159,428 Google Play reviews of Opay, Palmpay, Moniepoint, Kuda and FairMoney (Nov 2025 to Oct 2026). After cleaning, I analysed 77,099 of them in BigQuery SQL. I kept English reviews of at least 20 characters, because very short reviews like "good" or "nice" say nothing about what went wrong.
+
+An end-to-end SQL project on collected **159,428 Google Play reviews** of five Nigerian money apps (Opay, Palmpay, Moniepoint, Kuda, FairMoney), covering 1 Nov 2025 to 31 Oct 2026. After cleaning, I analysed **77,099** of them. Built in **BigQuery SQL** (including **BigQuery ML**), with a **Looker Studio** dashboard.
 
 - [**Open the live dashboard**](https://datastudio.google.com/reporting/064d13dc-5193-4bba-a11f-b23e9107cd24) 
 - [Full rebuild guide](HOW_TO_REBUILD.md) 
