@@ -29,9 +29,11 @@ Reviews are not a perfect mirror of what users feel. Some people post for reward
 5. **Fast replies are not the same as fewer complaints.** Kuda and FairMoney reply within the hour for most low-star reviews, yet both still have high complaint rates. Palmpay (about 20 hours) and Moniepoint (about 16 hours) are the slowest.
 6. **A simple word model can flag unhappy reviews with about 74% precision and 67% recall** (tested on reviews it had never seen). It is a working first model, not a perfect one.
 
-## Dashboard
+## Dashboard Overview
 
-[!\[Dashboard preview](images/dashboard\_overview.png)](https://datastudio.google.com/reporting/064d13dc-5193-4bba-a11f-b23e9107cd24)
+![Dashboard preview](https://github.com/user-attachments/assets/29d5f9af-f154-4f1c-bd0d-c5916c8a6dda)
+
+- [**Open the live dashboard**](https://datastudio.google.com/reporting/064d13dc-5193-4bba-a11f-b23e9107cd24) 
 
 *Three pages: overview (unhappy rate and complaint types), over time (monthly trend and bad days), and support (reply speed).*
 
@@ -172,10 +174,19 @@ HOW\_TO\_REBUILD.md   full method, definitions, data dictionary and rebuild step
 
 ## Skills shown
 
-BigQuery SQL: CTEs, window functions, `REGEXP\_CONTAINS` and `REGEXP\_EXTRACT\_ALL`, `UNNEST`, `APPROX\_QUANTILES`, conditional aggregation, deterministic sampling with `FARM\_FINGERPRINT` · **BigQuery ML:** logistic regression, train/test split, precision, recall, F1, class weights · **Method:** hand-labelled validation, honest accuracy reporting, wrong-label handling, rate-based comparison · **Tools:** Python (google-play-scraper), Google Sheets, Looker Studio · **Free-tier discipline:** the whole project ran inside the BigQuery Sandbox (no billing).
+* **BigQuery SQL:** CTEs, window functions, `REGEXP\_CONTAINS` and `REGEXP\_EXTRACT\_ALL`, `UNNEST`, `APPROX\_QUANTILES`, conditional aggregation, deterministic sampling with `FARM\_FINGERPRINT` ·
+* **BigQuery ML:** logistic regression, train/test split, precision, recall, F1, class weights ·
+* **Method:** hand-labelled validation, honest accuracy reporting, wrong-label handling, rate-based comparison ·
+* **Tools:** Python (google-play-scraper), Google Sheets, Looker Studio ·
+* **Free-tier discipline:** the whole project ran inside the BigQuery Sandbox (no billing).
 
-## About me
+### 👋 About Me
 
-**Mowaninuola Umarudeen**, data analyst based in Nigeria. SQL, Excel and BI reporting.
-[LinkedIn](PASTE_YOUR_LINKEDIN_LINK_HERE) · [Other projects](PASTE_YOUR_GITHUB_PROFILE_LINK_HERE)
+**Mowaninuola Umarudeen** — data analyst based in Nigeria.
+
+**🛠️ Tools & Skills:** PostgreSQL · MySQL · BigQuery · Python · Excel · Power BI · Tableau · Looker Studio · AI tools
+
+**📬 Connect**
+- 💼 [LinkedIn](https://www.linkedin.com/in/mowaninuolaumarudeen/)
+- 📧 [mowatheanalyst@gmail.com](mailto:mowatheanalyst@gmail.com)
 
